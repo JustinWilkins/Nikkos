@@ -1,0 +1,34 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.menu {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background-color: #222;
+}
+
+.menu button {
+    padding: 10px 15px;
+    color: white;
+    background-color: #444;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.menu button:hover:enabled {
+    background-color: #666;
+}
+
+.menu button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.app-container {
+    padding: 20px;
+}

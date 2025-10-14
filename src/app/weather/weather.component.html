@@ -1,0 +1,32 @@
+<div class="manual-input">
+    <label>
+        City:
+        <input type="text" [(ngModel)]="city" placeholder="e.g. London" />
+    </label>
+    <button (click)="fetchWeather()">Get Weather</button>
+</div>
+
+<div *ngIf="loading">Loading weather…</div>
+<div *ngIf="error">{{ error }}</div>
+
+<div *ngIf="weather" class="weather-card">
+    <h2>Weather in {{ weather.city }}, {{ weather.country }}</h2>
+    <p>
+        <img [src]="weather.icon" alt="{{ weather.condition }}" />
+    </p>
+    <p><strong>Condition:</strong> {{ weather.condition }}</p>
+    <p><strong>Temperature:</strong> {{ weather.temperature }}°F (feels like {{ weather.feelslike }}°F)</p>
+    <p><strong>Humidity:</strong> {{ weather.humidity }}%</p>
+    <p><strong>Wind:</strong> {{ weather.windspeed }} mph</p>
+
+    <h3>Weekly Forecast</h3>
+    <div class="weekly-forecast-grid">
+        <div class="day-card" *ngFor="let day of weeklyForecast">
+            <div class="date">{{ day.date | date:'EEE, MMM d' }}</div>
+            <img [src]="day.icon" [alt]="day.condition" class="icon" />
+            <div class="condition">{{ day.condition }}</div>
+            <div class="temp">High: {{ day.maxtemp }}°F | Low: {{ day.mintemp }}°F</div>
+            <div class="rain" *ngIf="day.chanceOfRain">Rain: {{ day.chanceOfRain }}%</div>
+        </div>
+    </div>
+</div>

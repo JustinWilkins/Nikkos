@@ -1,0 +1,13 @@
+<div class="tarot-reader">
+    <h2>Tarot Card Reader</h2>
+    <p>Draw 3 cards to see your reading</p>
+
+    <div class="cards">
+        <div class="card" *ngFor="let card of drawnCards">
+            <img [src]="card.image" [alt]="card.name" />
+            <div class="name">{{ card.name }}</div>
+        </div>
+    </div>
+
+    <button (click)="drawCards()">Draw Again</button>
+</div>

@@ -1,0 +1,10 @@
+<div class="menu">
+    <button (click)="currentApp='weather'">Weather</button>
+    <button disabled>Todo (coming soon)</button>
+    <button (click)="currentApp='tarot'">Tarot</button>
+</div>
+
+<div class="app-container">
+    <weather-component *ngIf="currentApp==='weather'"></weather-component>
+    <tarot-reader *ngIf="currentApp==='tarot'"></tarot-reader> <!-- ✅ fixed selector -->
+</div>
